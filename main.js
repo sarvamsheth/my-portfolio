@@ -67,10 +67,19 @@ function flyImage(src, from, fromRadius, target, done) {
   document.body.appendChild(cover);
 
   const go = () => {
+    // Land where the whole (uncropped) photo sits inside the banner
     const r = target.getBoundingClientRect();
+    let end = { top: r.top, left: r.left, width: r.width, height: r.height }, radius = getComputedStyle(target).borderRadius;
+    if (im.naturalWidth && im.naturalHeight) {
+      const s = Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      end = { top: r.top + (r.height - h) / 2, left: r.left + (r.width - w) / 2, width: w, height: h };
+      const shown = target.querySelector('img');
+      radius = shown ? getComputedStyle(shown).borderRadius : radius;
+    }
     const move = cover.animate([start, {
-      top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px',
-      borderRadius: getComputedStyle(target).borderRadius
+      top: end.top + 'px', left: end.left + 'px', width: end.width + 'px', height: end.height + 'px',
+      borderRadius: radius
     }], { duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
     move.onfinish = () => {
       if (done) done();
