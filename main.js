@@ -55,7 +55,7 @@ function showHeroText() {
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // A photo that flies from one spot on screen into the project's banner
-function flyImage(src, from, fromRadius, target, done) {
+function flyImage(src, from, fromRadius, target, done, duration) {
   const cover = document.createElement('div');
   cover.className = 'zoom-arrive';
   const start = { top: from.top + 'px', left: from.left + 'px', width: from.width + 'px', height: from.height + 'px', borderRadius: fromRadius };
@@ -80,7 +80,7 @@ function flyImage(src, from, fromRadius, target, done) {
     const move = cover.animate([start, {
       top: end.top + 'px', left: end.left + 'px', width: end.width + 'px', height: end.height + 'px',
       borderRadius: radius
-    }], { duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+    }], { duration: duration || 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
     move.onfinish = () => {
       if (done) done();
       cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })
@@ -111,6 +111,8 @@ function openProject(id, opts) {
   const source = !(opts && opts.noFly) && hero && !reduceMotion() ? listPhoto(id) : null;
   if (source) modal.classList.add('instant', 'flying', 'hero-hold');
 
+  openProject.scrollY = window.scrollY;   // remember where the list was
+  openProject.current = id;
   backdrop.classList.add('open');
   modal.classList.add('open');
   modal.scrollTop = 0;
@@ -137,6 +139,23 @@ function closeProject() {
   if (backdrop) backdrop.classList.remove('open');
 
   document.body.style.overflow = '';
+
+  // Back to Projects: land on the project you were looking at, not the top of the list
+  const id = openProject.current;
+  openProject.current = null;
+  const link = id && document.querySelector('.proj-link[onclick*="\'' + id + '\'"]');
+  const item = link && link.closest('.project-item');
+  if (item) {
+    const r = item.getBoundingClientRect();
+    const inView = r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2;
+    if (!inView) {
+      window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' });
+    } else if (typeof openProject.scrollY === 'number' && Math.abs(window.scrollY - openProject.scrollY) > 2) {
+      window.scrollTo({ top: openProject.scrollY, behavior: 'instant' });
+    }
+    // make sure it's shown even if it hadn't animated in yet
+    item.querySelectorAll('.proj-slide-left, .proj-slide-right').forEach(el => el.classList.add('slide-in'));
+  }
 }
 
 // Clicking a project's photo in the list opens it too
@@ -288,17 +307,34 @@ function initCarousel() {
 
 // Clicking a project photo grows it to fill the screen, then opens that
 // project (projects.html#p0 etc.), where the photo carries on into place.
+// Where a project's photo sits on its project page (mirrors the .pmod-hero-img styles)
+function bannerSpot(nw, nh) {
+  const phone = innerWidth <= 600;
+  const clamp = (lo, v, hi) => Math.max(lo, Math.min(v, hi));
+  const boxW = phone ? innerWidth - 38.4 : Math.min(1180, innerWidth - 80);
+  const boxH = phone ? clamp(190, innerHeight * 0.30, 300) : clamp(220, innerHeight * 0.44, 500);
+  const boxTop = 60 + (phone ? 16 : 24);
+  const s = Math.min(boxW / nw, boxH / nh);
+  const w = nw * s, h = nh * s;
+  return { top: boxTop + (boxH - h) / 2, left: (innerWidth - w) / 2, width: w, height: h };
+}
+
+// Clicking a home project photo grows it straight into the spot it takes on the
+// project page; the rest of the home page fades away, then the project opens.
 document.addEventListener('click', e => {
   const card = e.target.closest && e.target.closest('.work-card');
   if (!card || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const img = card.querySelector('img');
-  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!img || !img.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   e.preventDefault();
 
-  try { sessionStorage.setItem('pf-zoom', img.getAttribute('src')); } catch (err) {}
+  const spot = bannerSpot(img.naturalWidth, img.naturalHeight);
+  try {
+    sessionStorage.setItem('pf-zoom', img.getAttribute('src'));
+    sessionStorage.setItem('pf-zoom-rect', JSON.stringify(spot));
+  } catch (err) {}
 
-  const box = card.querySelector('.work-img');
-  const r = box.getBoundingClientRect();
+  const r = card.querySelector('.work-img').getBoundingClientRect();
   const zoom = document.createElement('div');
   zoom.className = 'page-zoom';
   Object.assign(zoom.style, {
@@ -309,7 +345,10 @@ document.addEventListener('click', e => {
   document.body.classList.add('leaving');
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    Object.assign(zoom.style, { top: '0px', left: '0px', width: '100vw', height: '100vh', borderRadius: '0px' });
+    Object.assign(zoom.style, {
+      top: spot.top + 'px', left: spot.left + 'px', width: spot.width + 'px', height: spot.height + 'px',
+      borderRadius: '16px'
+    });
   }));
   setTimeout(() => { location.href = card.href; }, 720);
 });
@@ -348,9 +387,13 @@ function openFromHash() {
     return;
   }
 
-  // The full-screen photo from the home page moves up into the banner
-  flyImage(src, { top: 0, left: 0, width: innerWidth, height: innerHeight }, '0px', hero,
-    () => modal.classList.remove('hero-hold', 'instant'));
+  // Pick the photo up exactly where the home page left it, then settle it into the banner
+  let from = null;
+  try { from = JSON.parse(sessionStorage.getItem('pf-zoom-rect') || 'null'); sessionStorage.removeItem('pf-zoom-rect'); } catch (e) {}
+  const fromRadius = from ? '16px' : '0px';
+  if (!from) from = { top: 0, left: 0, width: innerWidth, height: innerHeight };
+  flyImage(src, from, fromRadius, hero,
+    () => modal.classList.remove('hero-hold', 'instant'), 450);
   release();
 }
 

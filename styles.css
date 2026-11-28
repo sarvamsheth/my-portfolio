@@ -901,7 +901,7 @@
     @keyframes pmFade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes zoomSettle { from { transform: scale(1.12); } to { transform: scale(1); } }
     .proj-modal { --arrive: 0s; }
-    body.arrived .proj-modal { --arrive: .75s; }
+    body.arrived .proj-modal { --arrive: .3s; }
     .proj-modal.open .pmod-header { animation: pmFade .5s calc(var(--arrive) + .05s) ease both; }
     .proj-modal.open .pmod-hero-img img { animation: zoomSettle 1.1s cubic-bezier(.2,.8,.2,1) both; }
     body.arrived .proj-modal.open .pmod-hero-img img { animation: none; }

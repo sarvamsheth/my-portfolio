@@ -8,13 +8,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    /* Arriving from a home project photo: keep that photo on screen (no flash)
-       until main.js moves it into place as this project's banner. */
+    /* Arriving from a home project photo: show that photo in the exact spot the
+       home page left it (no flash) until main.js settles it into the banner. */
     try {
       var z = sessionStorage.getItem('pf-zoom');
       if (z && /^#p\d+$/.test(location.hash) && /^[\w.-]+$/.test(z)) {
-        document.documentElement.classList.add('arriving');
-        document.documentElement.style.background = '#f4f0e6 url("' + z + '") center / cover no-repeat';
+        var root = document.documentElement, r = JSON.parse(sessionStorage.getItem('pf-zoom-rect') || 'null');
+        root.classList.add('arriving');
+        if (r && [r.top, r.left, r.width, r.height].every(function (n) { return typeof n === 'number' && isFinite(n); })) {
+          root.style.background = '#f4f0e6 url("' + z + '") ' + r.left + 'px ' + r.top + 'px / ' + r.width + 'px ' + r.height + 'px no-repeat';
+        } else {
+          root.style.background = '#f4f0e6 url("' + z + '") center / cover no-repeat';
+        }
       }
     } catch (e) {}
   </script>
