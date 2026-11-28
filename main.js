@@ -52,20 +52,73 @@ function showHeroText() {
 }
 
 // ── Project modals (only relevant on projects.html) ─────────────────────────
-function openProject(id) {
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// A photo that flies from one spot on screen into the project's banner
+function flyImage(src, from, fromRadius, target, done) {
+  const cover = document.createElement('div');
+  cover.className = 'zoom-arrive';
+  const start = { top: from.top + 'px', left: from.left + 'px', width: from.width + 'px', height: from.height + 'px', borderRadius: fromRadius };
+  Object.assign(cover.style, start);
+  const im = new Image();
+  im.src = src;
+  im.alt = '';
+  cover.appendChild(im);
+  document.body.appendChild(cover);
+
+  const go = () => {
+    const r = target.getBoundingClientRect();
+    const move = cover.animate([start, {
+      top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px',
+      borderRadius: getComputedStyle(target).borderRadius
+    }], { duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+    move.onfinish = () => {
+      if (done) done();
+      cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })
+        .onfinish = () => cover.remove();
+    };
+  };
+  (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(go));
+  return cover;
+}
+
+// The photo for project `id` in the Projects list, if it's on screen
+function listPhoto(id) {
+  const link = document.querySelector('.proj-link[onclick*="\'' + id + '\'"]');
+  const img = link && link.closest('.project-item') && link.closest('.project-item').querySelector('.proj-img-wrap img');
+  if (!img) return null;
+  const r = img.closest('.proj-img-wrap').getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight || !r.width) return null;
+  return { img, rect: r, radius: getComputedStyle(img.closest('.proj-img-wrap')).borderRadius };
+}
+
+function openProject(id, opts) {
   const backdrop = document.getElementById('modal-backdrop');
   const modal = document.getElementById('modal-' + id);
   if (!backdrop || !modal) return;
+  const hero = modal.querySelector('.pmod-hero-img');
+
+  // Opened from the Projects list: the list photo flies up into the banner
+  const source = !(opts && opts.noFly) && hero && !reduceMotion() ? listPhoto(id) : null;
+  if (source) modal.classList.add('instant', 'flying', 'hero-hold');
 
   backdrop.classList.add('open');
   modal.classList.add('open');
   modal.scrollTop = 0;
   document.body.style.overflow = 'hidden';
+
+  if (source) {
+    modal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease' });
+    flyImage(source.img.currentSrc || source.img.src, source.rect, source.radius, hero,
+      () => modal.classList.remove('hero-hold'));
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.remove('instant')));
+  }
 }
 
 function closeProject() {
   document.querySelectorAll('.proj-modal')
-    .forEach(m => m.classList.remove('open'));
+    .forEach(m => m.classList.remove('open', 'flying', 'hero-hold'));
+  document.body.classList.remove('arrived');
 
   if (/^#p\d+$/.test(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -76,6 +129,16 @@ function closeProject() {
 
   document.body.style.overflow = '';
 }
+
+// Clicking a project's photo in the list opens it too
+document.querySelectorAll('.project-item').forEach(item => {
+  const link = item.querySelector('.proj-link');
+  const wrap = item.querySelector('.proj-img-wrap');
+  const m = link && (link.getAttribute('onclick') || '').match(/openProject\('(p\d+)'\)/);
+  if (!m || !wrap) return;
+  wrap.classList.add('clickable');
+  wrap.addEventListener('click', () => openProject(m[1]));
+});
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeProject(); toggleNav(false); }
@@ -262,13 +325,13 @@ function openFromHash() {
 
   modal.classList.add('instant');
   const hero = modal.querySelector('.pmod-hero-img');
-  const animated = src && hero && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animated = src && hero && !reduceMotion();
 
   if (animated) {
     document.body.classList.add('arrived');
     modal.classList.add('hero-hold');
   }
-  openProject(m[1]);
+  openProject(m[1], { noFly: true });
 
   if (!animated) {
     release();
@@ -276,30 +339,10 @@ function openFromHash() {
     return;
   }
 
-  const cover = document.createElement('div');
-  cover.className = 'zoom-arrive';
-  Object.assign(cover.style, { top: '0px', left: '0px', width: '100vw', height: '100vh' });
-  const im = new Image();
-  im.src = src;
-  im.alt = '';
-  cover.appendChild(im);
-  document.body.appendChild(cover);
+  // The full-screen photo from the home page moves up into the banner
+  flyImage(src, { top: 0, left: 0, width: innerWidth, height: innerHeight }, '0px', hero,
+    () => modal.classList.remove('hero-hold', 'instant'));
   release();
-
-  const go = () => {
-    const r = hero.getBoundingClientRect();
-    const move = cover.animate([
-      { top: '0px', left: '0px', width: innerWidth + 'px', height: innerHeight + 'px' },
-      { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' }
-    ], { duration: 900, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
-    move.onfinish = () => {
-      modal.classList.remove('hero-hold', 'instant');
-      cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' })
-        .onfinish = () => cover.remove();
-    };
-  };
-  (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() =>
-    requestAnimationFrame(() => setTimeout(go, 120)));
 }
 
 // ── Mouse tracking for the soft background light, card tilt and spotlight ─────

@@ -1273,3 +1273,21 @@ footer span:first-child { color: var(--ink); }
 .vp-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
 .vp-seek:hover::-webkit-slider-thumb, .vp-seek:active::-webkit-slider-thumb { transform: scale(1.25); }
 .vp-seek:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+
+
+/* ═══════════════ PROJECT PAGE BANNER ═══════════════ */
+/* Contained banner so the title and first lines of text show without scrolling */
+.pmod-hero-img {
+  width: calc(100% - 5rem); max-width: 1180px; margin: 1.5rem auto 0;
+  aspect-ratio: auto; height: clamp(220px, 44vh, 500px); max-height: none;
+  border: 0; border-radius: 18px; box-shadow: var(--shadow-md);
+}
+.pmod-body { padding-top: 2.4rem; }
+@media (max-width: 600px) {
+  .pmod-hero-img { width: calc(100% - 2.4rem); margin-top: 1rem; height: clamp(190px, 30vh, 300px); border-radius: 14px; }
+  .pmod-body { padding-top: 1.8rem; }
+}
+/* Flying in from the Projects list: text waits for the photo, no extra zoom */
+.proj-modal.flying { --arrive: .5s; }
+.proj-modal.flying.open .pmod-hero-img img { animation: none; }
+.proj-img-wrap.clickable { cursor: pointer; }
