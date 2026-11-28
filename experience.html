@@ -52,11 +52,10 @@
             </div>
             <p class="tl-img-cap">Starship and Booster</p>
           </div>
-          <!-- Video: drop a file named spacex-video.mp4 in this folder and it plays here.
-               Until then an animated placeholder shows instead. -->
+          <!-- SpaceX launch video (spacex-video.mp4); its first frame shows as the thumbnail while it loads -->
           <div class="tl-video-cell">
             <div class="tl-video">
-              <video src="spacex-video.mp4" autoplay muted loop playsinline preload="auto"></video>
+              <video src="spacex-video.mp4" poster="spacex-video-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
               <div class="vp-controls">
                 <button class="vp-play" type="button" aria-label="Pause video">
                   <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -64,13 +63,6 @@
                 </button>
                 <input class="vp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Video position">
                 <span class="vp-time">0:00</span>
-              </div>
-              <div class="tl-video-ph" aria-hidden="true">
-                <div class="vp-stars"></div>
-                <div class="vp-trail"></div>
-                <div class="vp-rocket"><div class="vp-body"></div><div class="vp-flame"></div></div>
-                <div class="vp-ground"></div>
-                <span class="vp-label">Video coming soon</span>
               </div>
             </div>
           </div>
