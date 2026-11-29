@@ -192,57 +192,50 @@ document.addEventListener('click', e => {
 });
 
 // ── Home project carousel ────────────────────────────────────────────────────
-// Loops forever. Every few seconds it slides to the next project (centred), only
-// while it's on screen and not hovered. Dots underneath pick a project; it can
-// also be dragged, swiped, scrolled with a trackpad, or moved with the arrows.
+// Shows just the five projects. Every few seconds it slides to the next one
+// (centred), and after the last it slides back to the first. It only moves
+// while on screen and not hovered. Dots underneath pick a project; it can also
+// be dragged, swiped, scrolled with a trackpad, or moved with the arrows.
 function initCarousel() {
   const track = document.querySelector('.work-track');
   if (!track) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const originals = [...track.children];
-  const n = originals.length;
+  const cards = [...track.children];
+  const n = cards.length;
   if (!n) return;
-
-  // Two extra copies so the row can loop without ever reaching an end
-  for (let k = 0; k < 2; k++) {
-    originals.forEach(c => {
-      const copy = c.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.tabIndex = -1;
-      track.appendChild(copy);
-    });
-  }
   track.querySelectorAll('a, img').forEach(el => el.setAttribute('draggable', 'false'));
 
   const HOLD = 3500;                       // ms each project stays before sliding on
-  let setW = 0, step = 0, pos = 0, lastSet = -1;
+  let pos = 0, lastSet = -1, current = 0;
   let hovering = false, dragging = false, tween = null, lastMove = performance.now();
 
-  function measure() {
-    const kids = track.children;
-    setW = kids[n].offsetLeft - kids[0].offsetLeft;
-    step = kids[1].offsetLeft - kids[0].offsetLeft;
+  // Side padding so the first and last cards can sit in the centre too
+  function pad() {
+    const side = Math.max(0, (track.clientWidth - cards[0].offsetWidth) / 2);
+    track.style.paddingLeft = track.style.paddingRight = side + 'px';
   }
-  const centre = () => (track.clientWidth - track.children[0].offsetWidth) / 2;
-  const indexAt = p => Math.round((p + centre() - setW) / step);   // any integer
-  const targetFor = k => setW + k * step - centre();
-  const mod = k => ((k % n) + n) % n;
-
-  function wrap() {
-    if (pos < setW * 0.5) pos += setW;
-    else if (pos > setW * 1.5) pos -= setW;
+  // Scroll position that centres card k
+  function targetFor(k) {
+    const tr = track.getBoundingClientRect(), cr = cards[k].getBoundingClientRect();
+    return track.scrollLeft + (cr.left + cr.width / 2) - (tr.left + tr.width / 2);
   }
+  // The card nearest the centre right now
+  function nearest() {
+    const tr = track.getBoundingClientRect(), mid = tr.left + tr.width / 2;
+    let best = 0, d = Infinity;
+    cards.forEach((c, i) => { const r = c.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid); if (dd < d) { d = dd; best = i; } });
+    return best;
+  }
+  const maxPos = () => track.scrollWidth - track.clientWidth;
   function apply() {
-    wrap();
+    pos = Math.max(0, Math.min(maxPos(), pos));
     lastSet = Math.round(pos);
     track.scrollLeft = lastSet;
-    syncDots();
   }
-  // Slide to project k (the copy of it closest to where we are now)
   function goTo(k, dur) {
-    let t = targetFor(k);
-    t = [t, t + setW, t - setW].reduce((a, b) => Math.abs(b - pos) < Math.abs(a - pos) ? b : a);
-    tween = { dist: t - pos, done: 0, t0: performance.now(), dur: reduce ? 1 : (dur || 750) };
+    current = ((k % n) + n) % n;
+    syncDots();
+    tween = { dist: targetFor(current) - pos, done: 0, t0: performance.now(), dur: reduce ? 1 : (dur || 750) };
     lastMove = performance.now();
   }
 
@@ -251,35 +244,27 @@ function initCarousel() {
   dots.className = 'work-dots';
   dots.setAttribute('role', 'group');
   dots.setAttribute('aria-label', 'Choose a project');
-  originals.forEach((card, i) => {
+  cards.forEach((card, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'work-dot';
     const name = card.querySelector('.work-name');
     b.setAttribute('aria-label', 'Show ' + (name ? name.textContent : 'project ' + (i + 1)));
-    b.addEventListener('click', () => {
-      const k = indexAt(pos);
-      let d = mod(i - k);
-      if (d > n / 2) d -= n;
-      goTo(k + d);
-    });
+    b.addEventListener('click', () => goTo(i));
     dots.appendChild(b);
   });
   track.after(dots);
-  let shown = -1;
   function syncDots() {
-    const i = mod(indexAt(pos));
-    if (i === shown) return;
-    shown = i;
     [...dots.children].forEach((b, j) => {
-      b.classList.toggle('active', j === i);
-      if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.classList.toggle('active', j === current);
+      if (j === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
   }
 
-  measure();
+  pad();
   pos = targetFor(0);
   apply();
+  syncDots();
 
   // Someone scrolled it themselves (trackpad, swipe, keyboard focus): follow,
   // then settle on the nearest project once they stop
@@ -289,10 +274,10 @@ function initCarousel() {
     pos = track.scrollLeft;
     tween = null;
     lastMove = performance.now();
-    if (pos < setW * 0.5 || pos > setW * 1.5) apply();
-    else { lastSet = track.scrollLeft; syncDots(); }
+    lastSet = track.scrollLeft;
+    current = nearest(); syncDots();
     clearTimeout(settle);
-    settle = setTimeout(() => { if (!dragging) goTo(indexAt(pos), 450); }, 180);
+    settle = setTimeout(() => { if (!dragging) goTo(nearest(), 450); }, 180);
   }, { passive: true });
 
   // Pause while the mouse is over it
@@ -310,23 +295,23 @@ function initCarousel() {
     if (!dragging) return;
     const dx = e.clientX - startX;
     if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('dragging'); }
-    if (moved) { pos = startPos - dx; apply(); }
+    if (moved) { pos = startPos - dx; apply(); current = nearest(); syncDots(); }
   });
   window.addEventListener('pointerup', () => {
     if (!dragging) return;
     dragging = false;
     track.classList.remove('dragging');
     if (moved) {
-      goTo(indexAt(pos), 450);           // settle on the nearest project
+      goTo(nearest(), 450);              // settle on the nearest project
       // A drag shouldn't count as clicking the project underneath
       track.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true, once: true });
       setTimeout(() => { moved = false; }, 0);
     }
   });
 
-  // Arrow buttons: one project at a time
+  // Arrow buttons: one project at a time (wraps from the last back to the first)
   document.querySelectorAll('.work-arrow').forEach(btn => btn.addEventListener('click', () => {
-    goTo(indexAt(pos) + Number(btn.dataset.dir));
+    goTo(current + Number(btn.dataset.dir));
   }));
 
   // Only advance while the row is actually on screen
@@ -346,16 +331,15 @@ function initCarousel() {
       apply();
       if (k >= 1) { tween = null; lastMove = now; }
     } else if (!reduce && onScreen && !hovering && !dragging && now - lastMove > HOLD) {
-      goTo(indexAt(pos) + 1);
+      goTo(current + 1, current === n - 1 ? 1100 : 750);   // the trip back to the first takes a little longer
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
   window.addEventListener('resize', () => {
-    const i = indexAt(pos);
-    measure();
-    pos = targetFor(mod(i));
+    pad();
+    pos = targetFor(current);
     apply();
   });
 }
