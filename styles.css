@@ -1280,3 +1280,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-family: inherit; }
 .timeline { --tl-pad: 2.5rem; padding-left: var(--tl-pad); }
 @media (max-width: 520px) { .timeline { --tl-pad: 1.8rem; } }
 .timeline-item::before, .timeline-item::after { left: calc(.75px - var(--tl-pad)); margin-left: -4.5px; }
+
+/* Experience: photos and role titles show as soon as they arrive —
+   no scroll-driven clip/zoom or slide-in that made them look slow to load */
+.tl-img-item img, .tl-role { animation: none !important; clip-path: none !important; scale: none !important; opacity: 1 !important; transform: none; }
