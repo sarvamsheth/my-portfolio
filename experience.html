@@ -6,7 +6,7 @@
   <title>Experience — Sarvam Sheth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -28,34 +28,35 @@
 <div class="page active" id="page-experience">
   <div class="page-header">
     <p class="section-eyebrow">Career History</p>
-    <h2 class="page-title">Where I've <em>Worked</em></h2>
+    <h2 class="page-title">Where I've Worked</h2>
   </div>
   <div class="experience-body">
     <div class="timeline">
-      <div class="timeline-item reveal">
+      <div class="timeline-item">
         <div class="tl-text">
         <div class="tl-date">Fall 2026</div>
         <div class="tl-role">Mechanical Engineering Intern</div>
         <div class="tl-company">SpaceX</div>
         <div class="tl-desc">
-          - Owning end-to-end development of my projects from hand calcs to implementation for launchpad mechanisms and structural builds <br>
-          - Developing systems for launch infrastructure in Siemens NX, creating zero-refurb solutions to continue constant Starship flights <br>
-          - Implementing hardware alongside technicians and mechanics to identify failure modes, streamline corrective solutions, and validate design improvements such as hydraulic systems, thermal shielding, and mechanical linkages. <br>
-          - Applying ANSYS FEM analysis to evaluate component performance under extreme heat, vibration, and stress environments, optimizing testing rigs to test-like-you-fly.<br>
-          - Collaborating with launch operations and flight control teams to test hardware and conduct observations on-site, turning our results into engineering improvements, decreasing time between launches and supporting rapid turnaround.<br>
+          <ul class="tl-list">
+            <li>Own launch-pad mechanisms and structures end to end, from hand calcs to installed hardware.</li>
+            <li>Design zero-refurb launch infrastructure in Siemens NX so Starship can keep flying back to back.</li>
+            <li>Run ANSYS FEM on parts facing extreme heat, vibration and load, and tune test rigs to test like we fly.</li>
+            <li>Build and validate hardware with technicians and mechanics: hydraulics, thermal shielding and mechanical linkages.</li>
+            <li>Test on site with launch and flight-control teams, turning results into faster turnaround between launches.</li>
+          </ul>
         </div>
         </div>
         <div class="tl-images tl-images--video">
           <div>
             <div class="tl-img-item">
-              <img src="RocketGarden.jpeg" alt="photo">
+              <img src="RocketGarden.jpeg" alt="Starship and Super Heavy booster" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Starship and Booster</p>
           </div>
-          <!-- SpaceX launch video (spacex-video.mp4); its first frame shows as the thumbnail while it loads -->
+          <!-- Starship booster catch (ship-catch.mp4, 540x960, compressed from ShipCatch.mp4) -->
           <div class="tl-video-cell">
             <div class="tl-video">
-              <video src="spacex-video.mp4" poster="spacex-video-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+              <video src="ship-catch.mp4" poster="ship-catch-poster.jpg" aria-label="Starship booster catch" data-autoplay muted loop playsinline preload="none"></video>
               <div class="vp-controls">
                 <button class="vp-play" type="button" aria-label="Pause video">
                   <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -68,170 +69,162 @@
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="Catch.jpeg" alt="photo">
+              <img src="falcon-booster.jpg" alt="Falcon 9 booster in Hawthorne for testing" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Watching ship catch!</p>
           </div>
         </div>
       </div>
-      <div class="timeline-item reveal">
+      <div class="timeline-item">
         <div class="tl-text">
         <div class="tl-date">May 2026 — Present</div>
         <div class="tl-role">Aero Testing Lead</div>
         <div class="tl-company">CU Boulder Formula SAE Buffs Racing · Boulder, CO</div>
         <div class="tl-desc">
-          Leading all aerodynamic testing on team vehicle, verifying our CFD using real-world driving data from various sensors: <br>
-          - Using suspension potentiometers to measure ride height during driving, correlating distance changes to downforce, including all dynamic event testing. <br>
-          - Developing a new wind rake for side pod testing to eliminate bulkiness of wiring and using a new data acquisition computer that does not interfere with the driver. <br>
-          - Testing DRS capabilities using our current rear wing setup to determine effectiveness in dynamic events. <br>
+          <p class="tl-intro">Validating our CFD with real driving data from sensors on the car.</p>
+          <ul class="tl-list">
+            <li>Correlate ride height from suspension potentiometers to downforce across every dynamic event.</li>
+            <li>Building a new side-pod wind rake with lighter wiring and a data computer that stays out of the driver's way.</li>
+            <li>Testing how much DRS on our current rear wing gains in dynamic events.</li>
+          </ul>
         </div>
-        <br>
-        <br>
         <div class="tl-date">Sept 2024 — Present</div>
         <div class="tl-role">Aerodynamics Engineer</div>
         <div class="tl-company">CU Boulder Formula SAE Buffs Racing · Boulder, CO</div>
         <div class="tl-desc">
-          - Designed and iterated sidepod and undertray geometries in SolidWorks using CFD to optimize radiator heat transfer and downforce-to-drag ratio under Formula SAE regulations. <br>
-          - Reduced aero package mass by ~30% while maintaining cooling and aerodynamic performance. <br>
-          - Independently designed and deployed an on-car pressure sensor grid to experimentally validate CFD predictions (sensor selection, calibration, NI cDAQ, MATLAB). <br>
-          - Developed controlled on-track testing procedures to correlate experimental pressure data with simulation results. <br>
-          - Manufactured carbon fiber and fiberglass aero components using foam cores, molds, and vacuum bagging. <br>
-          - Collaborated with chassis and suspension teams to tune ride height and suspension travel for ground-effect performance. <br>
+          <ul class="tl-list">
+            <li>Cut aero package mass by ~30% while keeping cooling and aero performance.</li>
+            <li>Designed sidepod and undertray geometry in SolidWorks and CFD for radiator cooling and downforce-to-drag under FSAE rules.</li>
+            <li>Designed and built an on-car pressure sensor grid to validate CFD: sensor choice, calibration, NI cDAQ and MATLAB.</li>
+            <li>Wrote on-track test procedures that match measured pressures to simulation.</li>
+            <li>Laid up carbon fiber and fiberglass parts with foam cores, molds and vacuum bagging.</li>
+            <li>Tuned ride height and suspension travel with the chassis and suspension teams for ground effect.</li>
+          </ul>
         </div>
         </div>
         <div class="tl-images">
           <div>
             <div class="tl-img-item">
-              <img src="Driver.JPG" alt="Me Driving">
+              <img src="Driver.JPG" alt="Me driving the Buffs Racing car" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Me driving.</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="Mold.jpg" alt="Mold for our wing">
+              <img src="Mold.jpeg" alt="Vacuum-bagging a wing mold" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Vacuum-bagging mold</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="FirstWing.JPG" alt="First wing pulled">
+              <img src="FirstWing.JPG" alt="First carbon wing we pulled from the mold" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">First wing we made</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="2026Car.jpeg" alt="2026 Car">
+              <img src="2026Car.jpeg" alt="Buffs Racing 2026 competition car" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Our 2026 Comp car</p>
           </div>
         </div>
       </div>
-      <div class="timeline-item reveal">
+      <div class="timeline-item">
         <div class="tl-text">
         <div class="tl-date">Sept 2025 — Present</div>
         <div class="tl-role">Undergraduate Researcher</div>
         <div class="tl-company">CU Boulder · Boulder, CO</div>
         <div class="tl-desc">
-          Researching new methods for gravity anomaly detection using existing and new satellite designs. <br>
-          - Currently developing a MATLAB simulation to correlate recent GRACE satellite data to atomic clock time relativity. <br>
-          - Finding advancements to better current atomic clock structures for future missions. <br>
+          <p class="tl-intro">Exploring new ways to detect gravity anomalies with existing and new satellite designs.</p>
+          <ul class="tl-list">
+            <li>Building a MATLAB simulation that correlates GRACE satellite data with atomic-clock time dilation.</li>
+            <li>Looking for ways to improve atomic-clock designs for future missions.</li>
+          </ul>
         </div>
         </div>
         <div class="tl-images">
           <div>
             <div class="tl-img-item">
-              <img src="grace.jpeg" alt="NASA GRACE">
+              <img src="grace.jpeg" alt="NASA GRACE satellite" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Grace Satellite Example</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="Earth.jpeg" alt="Orbit Simulation">
+              <img src="Earth.jpeg" alt="Orbit simulation in MATLAB" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Simple orbit simulation in MATLAB</p>
           </div>
         </div>
       </div>
-      <div class="timeline-item reveal">
+      <div class="timeline-item">
         <div class="tl-text">
         <div class="tl-date">May 2025 — Aug 2025</div>
         <div class="tl-role">Aircraft Mechanics Intern</div>
         <div class="tl-company">Princeton Airport · Princeton, NJ</div>
         <div class="tl-desc">
-          - Assisted A&P and IA mechanics with airport and aircraft responsibilities, and maintenance shop upkeep. <br>
-          - Diagnosed mechanical, electrical, and avionics faults on general aviation aircraft by analyzing system behavior and identifying failure modes.<br>
-          - Referenced maintenance manuals, wiring diagrams, and FAA documentation to troubleshoot and resolve issues.<br>
-          - Assisted with a full engine replacement on a Cirrus SR20, supporting removal, installation, operational checks, and documentation for FAA compliance.<br>
-          - Evaluated component wear, tolerances, and operational limits, applying real-world safety margins and reliability constraints.<br>
+          <ul class="tl-list">
+            <li>Helped replace the engine on a Cirrus SR20: removal, installation, operational checks and FAA paperwork.</li>
+            <li>Diagnosed mechanical, electrical and avionics faults on general-aviation aircraft.</li>
+            <li>Troubleshot with maintenance manuals, wiring diagrams and FAA documentation.</li>
+            <li>Checked component wear and tolerances against real-world safety margins.</li>
+            <li>Supported A&amp;P and IA mechanics with aircraft work and shop upkeep.</li>
+          </ul>
         </div>
         </div>
         <div class="tl-images">
           <div>
             <div class="tl-img-item">
-              <img src="Warbird.jpeg" alt="Warbird">
+              <img src="Warbird.jpeg" alt="Annual inspection of a T-28B" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Annual Inspection of a T-28B.</p>
           </div>
           <div>
             <div class="tl-img-item">
-                <img src="AvionicsWiring.jpeg" alt="AvionicsWiring">
+                <img src="AvionicsWiring.jpeg" alt="Wiring behind an aircraft instrument panel" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Working on wiring behind panel.</p>
           </div>
           <div>
             <div class="tl-img-item">
-                <img src="EngineSwap.jpeg" alt="EngineSwap">
+                <img src="EngineSwap.jpeg" alt="Engine swap on a Cirrus SR20" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Engine Swap of a Cirrus SR20.</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="Cessna.jpeg" alt="Cessna">
+              <img src="Cessna.jpeg" alt="Engine removal after a crash" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Engine Removal after crash.</p>
           </div>
           
         </div>
       </div>
-      <div class="timeline-item reveal">
+      <div class="timeline-item">
         <div class="tl-text">
         <div class="tl-date">Sept 2021 - June 2024</div>
         <div class="tl-role">Design Captain</div>
         <div class="tl-company">FRC Team 1403 Cougar Robotics · Skillman, NJ</div>
         <div class="tl-desc">
-          - Oversaw end-to-end development of robotic components from conceptual design through manufacturing and testing, using CAD and FEA to model parts, assemblies, and subsystems.<br>
-          - Led research, design iteration, and validation of mechanical components, ensuring designs met performance and manufacturability requirements.<br>
-          - Led development of a lead-screw-driven telescoping arm achieving less than 1 sec extension, over 5 ft reach, and simplified maintenance for high-scoring game-piece placement.<br>
-          - Operated and collaborated on fabrication using CNC machines, lathes, mills, laser cutters, and 3D printers to produce functional, purposeful hardware.<br>
-          - Created and organized professional technical documentation, including CAD drawings, analyses, and design justifications, for formal review and competition judging.<br>
-          - Coordinated a team of students, promoting clear communication, collaboration, and high engineering standards throughout the design cycle.<br>
-          - Achieved team's highest-ever ranking 146th of 3290 teams globally.<br>
+          <ul class="tl-list">
+            <li>Team's highest-ever finish: 146th of 3,290 teams worldwide.</li>
+            <li>Led a lead-screw telescoping arm with under 1 s extension, over 5 ft reach and simple maintenance.</li>
+            <li>Took components from concept to tested hardware, modelling parts and assemblies in CAD and FEA.</li>
+            <li>Built parts on CNC machines, lathes, mills, laser cutters and 3D printers.</li>
+            <li>Wrote the CAD drawings, analyses and design justifications for reviews and competition judging.</li>
+            <li>Coordinated a student design team through each build season.</li>
+          </ul>
         </div>
         </div>
         <div class="tl-images">
           <div>
             <div class="tl-img-item">
-              <img src="IntakePrototype.jpeg" alt="photo">
+              <img src="IntakePrototype.jpeg" alt="Robot intake prototype" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Prototype of Intake</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="ArmCAD.png" alt="photo">
+              <img src="ArmCAD.png" alt="CAD of the telescoping arm" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">CAD of Telescoping Arm</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="SwerveCAD.png" alt="photo">
+              <img src="SwerveCAD.png" alt="Drivetrain CAD" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Drivetrain CAD</p>
           </div>
           <div>
             <div class="tl-img-item">
-              <img src="RobotCAD.png" alt="photo">
+              <img src="RobotCAD.png" alt="Full robot CAD" loading="lazy" decoding="async">
             </div>
-            <p class="tl-img-cap">Full Robot CAD</p>
           </div>
         </div>
       </div>
@@ -244,6 +237,6 @@
   <span>Built with HTML</span>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>

@@ -111,6 +111,9 @@ function openProject(id, opts) {
   const source = !(opts && opts.noFly) && hero && !reduceMotion() ? listPhoto(id) : null;
   if (source) modal.classList.add('instant', 'flying', 'hero-hold');
 
+  // Project page photos only download once that project is opened
+  modal.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+
   openProject.scrollY = window.scrollY;   // remember where the list was
   openProject.current = id;
   backdrop.classList.add('open');
@@ -189,8 +192,9 @@ document.addEventListener('click', e => {
 });
 
 // ── Home project carousel ────────────────────────────────────────────────────
-// Loops forever, drifts slowly on its own, and can be scrolled with a trackpad,
-// dragged with the mouse, swiped on phones, or moved with the arrow buttons.
+// Loops forever. Every few seconds it slides to the next project (centred), only
+// while it's on screen and not hovered. Dots underneath pick a project; it can
+// also be dragged, swiped, scrolled with a trackpad, or moved with the arrows.
 function initCarousel() {
   const track = document.querySelector('.work-track');
   if (!track) return;
@@ -210,14 +214,20 @@ function initCarousel() {
   }
   track.querySelectorAll('a, img').forEach(el => el.setAttribute('draggable', 'false'));
 
+  const HOLD = 3500;                       // ms each project stays before sliding on
   let setW = 0, step = 0, pos = 0, lastSet = -1;
-  let hovering = false, dragging = false, idleUntil = 0, tween = null;
+  let hovering = false, dragging = false, tween = null, lastMove = performance.now();
 
   function measure() {
     const kids = track.children;
     setW = kids[n].offsetLeft - kids[0].offsetLeft;
     step = kids[1].offsetLeft - kids[0].offsetLeft;
   }
+  const centre = () => (track.clientWidth - track.children[0].offsetWidth) / 2;
+  const indexAt = p => Math.round((p + centre() - setW) / step);   // any integer
+  const targetFor = k => setW + k * step - centre();
+  const mod = k => ((k % n) + n) % n;
+
   function wrap() {
     if (pos < setW * 0.5) pos += setW;
     else if (pos > setW * 1.5) pos -= setW;
@@ -226,25 +236,68 @@ function initCarousel() {
     wrap();
     lastSet = Math.round(pos);
     track.scrollLeft = lastSet;
+    syncDots();
+  }
+  // Slide to project k (the copy of it closest to where we are now)
+  function goTo(k, dur) {
+    let t = targetFor(k);
+    t = [t, t + setW, t - setW].reduce((a, b) => Math.abs(b - pos) < Math.abs(a - pos) ? b : a);
+    tween = { dist: t - pos, done: 0, t0: performance.now(), dur: reduce ? 1 : (dur || 750) };
+    lastMove = performance.now();
+  }
+
+  // Dots under the row: one per project, the current one drawn as a pill
+  const dots = document.createElement('div');
+  dots.className = 'work-dots';
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', 'Choose a project');
+  originals.forEach((card, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'work-dot';
+    const name = card.querySelector('.work-name');
+    b.setAttribute('aria-label', 'Show ' + (name ? name.textContent : 'project ' + (i + 1)));
+    b.addEventListener('click', () => {
+      const k = indexAt(pos);
+      let d = mod(i - k);
+      if (d > n / 2) d -= n;
+      goTo(k + d);
+    });
+    dots.appendChild(b);
+  });
+  track.after(dots);
+  let shown = -1;
+  function syncDots() {
+    const i = mod(indexAt(pos));
+    if (i === shown) return;
+    shown = i;
+    [...dots.children].forEach((b, j) => {
+      b.classList.toggle('active', j === i);
+      if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
   }
 
   measure();
-  pos = setW;
+  pos = targetFor(0);
   apply();
 
-  // Someone scrolled it themselves (trackpad, swipe, keyboard focus)
+  // Someone scrolled it themselves (trackpad, swipe, keyboard focus): follow,
+  // then settle on the nearest project once they stop
+  let settle;
   track.addEventListener('scroll', () => {
     if (Math.abs(track.scrollLeft - lastSet) <= 2) return;
     pos = track.scrollLeft;
-    idleUntil = performance.now() + 2500;
     tween = null;
+    lastMove = performance.now();
     if (pos < setW * 0.5 || pos > setW * 1.5) apply();
-    else lastSet = track.scrollLeft;
+    else { lastSet = track.scrollLeft; syncDots(); }
+    clearTimeout(settle);
+    settle = setTimeout(() => { if (!dragging) goTo(indexAt(pos), 450); }, 180);
   }, { passive: true });
 
   // Pause while the mouse is over it
   track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-  track.addEventListener('pointerleave', () => { hovering = false; idleUntil = performance.now() + 600; });
+  track.addEventListener('pointerleave', () => { hovering = false; lastMove = performance.now(); });
 
   // Drag with the mouse
   let startX = 0, startPos = 0, moved = false;
@@ -263,44 +316,46 @@ function initCarousel() {
     if (!dragging) return;
     dragging = false;
     track.classList.remove('dragging');
-    idleUntil = performance.now() + 1500;
     if (moved) {
+      goTo(indexAt(pos), 450);           // settle on the nearest project
       // A drag shouldn't count as clicking the project underneath
       track.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true, once: true });
       setTimeout(() => { moved = false; }, 0);
     }
   });
 
-  // Arrow buttons
+  // Arrow buttons: one project at a time
   document.querySelectorAll('.work-arrow').forEach(btn => btn.addEventListener('click', () => {
-    const t0 = performance.now();
-    tween = { dist: step * Number(btn.dataset.dir), done: 0, t0, dur: 650 };
-    idleUntil = t0 + 3500;
+    goTo(indexAt(pos) + Number(btn.dataset.dir));
   }));
 
+  // Only advance while the row is actually on screen
+  let onScreen = false;
+  new IntersectionObserver(es => {
+    onScreen = es[0].isIntersecting;
+    if (onScreen) lastMove = performance.now();   // give the first project its full turn
+  }, { threshold: 0.35 }).observe(track);
+
   // Animation loop
-  let last = performance.now();
   function frame(now) {
-    const dt = Math.min(now - last, 50); last = now;
     if (tween) {
       const k = Math.min((now - tween.t0) / tween.dur, 1);
-      const want = tween.dist * (1 - Math.pow(1 - k, 3));   // ease-out
+      const want = tween.dist * (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2); // ease in-out
       pos += want - tween.done;
       tween.done = want;
       apply();
-      if (k >= 1) tween = null;
-    } else if (!reduce && !hovering && !dragging && now > idleUntil) {
-      pos += 0.4 * dt / 16.67;
-      apply();
+      if (k >= 1) { tween = null; lastMove = now; }
+    } else if (!reduce && onScreen && !hovering && !dragging && now - lastMove > HOLD) {
+      goTo(indexAt(pos) + 1);
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
   window.addEventListener('resize', () => {
-    const frac = setW ? (pos - setW) / setW : 0;
+    const i = indexAt(pos);
     measure();
-    pos = setW + frac * setW;
+    pos = targetFor(mod(i));
     apply();
   });
 }
@@ -410,8 +465,7 @@ function openFromHash() {
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     el.style.setProperty('--px', (x * 100).toFixed(1) + '%');
     el.style.setProperty('--py', (y * 100).toFixed(1) + '%');
-    el.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
-    el.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+    // (3D tilt removed: cards now lift 2px instead; --rx/--ry stay at 0deg)
   }, { passive: true });
   document.addEventListener('pointerout', e => {
     const el = e.target.closest && e.target.closest(TILT);
@@ -425,6 +479,18 @@ function openFromHash() {
 // ── Experience video: show it once the file loads, otherwise keep the placeholder ──
 document.querySelectorAll('.tl-video video').forEach(v => {
   const box = v.closest('.tl-video');
+
+  // Only download and play the video once it's near the screen (keeps the page fast)
+  if (v.hasAttribute('data-autoplay') && 'IntersectionObserver' in window) {
+    let started = false;
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !started) { started = true; v.preload = 'auto'; v.play().catch(() => {}); }
+        else if (!e.isIntersecting && started && !v.paused) v.pause();
+        else if (e.isIntersecting && started && v.paused && !box.classList.contains('user-paused')) v.play().catch(() => {});
+      });
+    }, { rootMargin: '200px 0px' }).observe(v);
+  }
   const show = () => box.classList.add('has-video');
   if (v.readyState >= 2) show();
   else v.addEventListener('loadeddata', show, { once: true });
@@ -451,7 +517,7 @@ document.querySelectorAll('.tl-video video').forEach(v => {
   };
   const tick = () => { syncBar(); if (!v.paused) requestAnimationFrame(tick); };
 
-  btn.addEventListener('click', e => { e.stopPropagation(); v.paused ? v.play() : v.pause(); });
+  btn.addEventListener('click', e => { e.stopPropagation(); if (v.paused) { box.classList.remove('user-paused'); v.play(); } else { box.classList.add('user-paused'); v.pause(); } });
   v.addEventListener('play', () => { syncButton(); requestAnimationFrame(tick); });
   v.addEventListener('pause', () => { syncButton(); syncBar(); });
   v.addEventListener('timeupdate', syncBar);
@@ -501,3 +567,32 @@ setTimeout(() => {
     }, 1600);
   }
 }, 50);
+
+// ── Experience timeline: the line fills as you scroll through it, and each
+//    role's dot lights up (with one ping) as the line reaches it ──
+(function () {
+  const tl = document.querySelector('.timeline');
+  if (!tl) return;
+  const bar = document.createElement('div');
+  bar.className = 'tl-progress';
+  tl.prepend(bar);
+  const items = [...tl.querySelectorAll('.timeline-item')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function update() {
+    const r = tl.getBoundingClientRect();
+    const fill = reduce ? r.height : Math.max(0, Math.min(r.height, innerHeight * 0.6 - r.top));
+    bar.style.height = fill + 'px';
+    items.forEach(it => {
+      const dotY = it.getBoundingClientRect().top - r.top + 12;
+      it.classList.toggle('lit', fill >= dotY);
+    });
+  }
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();

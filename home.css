@@ -1,0 +1,285 @@
+/* ════════════════════════════════════════════════════════════════
+   HOME PAGE — hero, Starship film moment, project grid
+   Loaded only by index.html, after styles.css.
+   ════════════════════════════════════════════════════════════════ */
+
+#page-home { --gut: 3.5rem; --ease: cubic-bezier(.2, .8, .2, 1); padding-top: 64px; }
+@media (max-width: 860px) { #page-home { --gut: 1.5rem; } }
+@media (max-width: 640px) { #page-home { padding-top: 56px; } }
+@media (max-width: 520px) { #page-home { --gut: 1.2rem; } }
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hx {
+  position: relative;
+  min-height: calc(100svh - 64px);
+  padding: clamp(2rem, 6vh, 4.5rem) var(--gut) clamp(1.5rem, 4vh, 2.5rem);
+  display: flex;
+  /* faint blueprint grid behind the headline */
+  background:
+    linear-gradient(rgba(42,92,69,.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(42,92,69,.06) 1px, transparent 1px) 0 0 / 48px 48px;
+}
+.hx::after { /* fade the grid out towards the bottom */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 40%, #f4f0e6 100%);
+}
+.hx-wrap {
+  position: relative; z-index: 1; width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  grid-template-areas: "text photo" "stats stats";
+  grid-template-rows: 1fr auto;
+  gap: clamp(1.5rem, 4vh, 2.75rem) clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.hx-text { grid-area: text; }
+.hx-eyebrow {
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1.4rem;
+}
+.hx-title {
+  font-family: var(--sans); font-weight: 600; color: var(--ink);
+  font-size: clamp(3rem, 7.6vw, 8.2rem); line-height: .95; letter-spacing: -.045em;
+  margin: 0;
+}
+.hx-role {
+  margin: .9rem 0 0; font-family: var(--sans); font-weight: 500; color: var(--green2);
+  font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.08; letter-spacing: -.03em;
+}
+.hx-line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hx-w { display: inline-block; }
+.hx-sub {
+  margin-top: 1.6rem; max-width: 34rem;
+  font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.7; color: var(--ink);
+}
+.hx-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+
+.hx-photo {
+  grid-area: photo; margin: 0; justify-self: end;
+  width: 100%; max-width: 500px; aspect-ratio: 889 / 1011; max-height: min(64svh, 640px); height: auto;
+  border-radius: 20px; overflow: hidden; background: var(--cream2);
+  box-shadow: 0 30px 70px rgba(29,66,50,.18);
+}
+.hx-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+
+.hx-stats {
+  grid-area: stats; margin: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+  padding-top: 1.4rem; border-top: 1px solid var(--line);
+}
+.hx-stats dt {
+  font-family: var(--sans); font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  letter-spacing: -.03em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums;
+}
+.hx-stats dd { margin: .45rem 0 0; font-size: .86rem; line-height: 1.45; color: var(--muted); }
+
+/* Entrance: runs once on load */
+.hx-w   { animation: hx-rise .95s var(--ease) both; animation-delay: calc(var(--d) * 75ms + 120ms); }
+.hx-in  { animation: hx-fade .9s var(--ease) both;  animation-delay: calc(var(--d) * 75ms + 120ms); }
+.hx-photo     { animation: hx-wipe 1.25s var(--ease) .25s both; }
+.hx-photo img { animation: hx-settle 1.6s var(--ease) .25s both; }
+@keyframes hx-rise   { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes hx-fade   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hx-wipe   { from { clip-path: inset(100% 0 0 0 round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+@keyframes hx-settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+
+@media (max-width: 1023px) {
+  .hx-wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .hx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  /* stacked: the photo keeps its own portrait shape so nothing is cut off */
+  .hx-wrap { grid-template-columns: 1fr; grid-template-areas: "text" "photo" "stats"; grid-template-rows: auto; }
+  .hx-photo { justify-self: center; max-width: 100%; max-height: none; }
+}
+@media (max-width: 520px) {
+  .hx-actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ── STARSHIP FILM MOMENT ─────────────────────────────────────── */
+.film { position: relative; height: 180vh; background: #f4f0e6; }
+.film-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.film-head {
+  position: absolute; z-index: 3; left: var(--gut); right: var(--gut); top: calc(64px + 7vh);
+  transition: color .4s ease;
+}
+.film-head .section-eyebrow { transition: color .4s ease; }
+.film-title {
+  font-family: var(--sans); font-weight: 600; letter-spacing: -.035em; line-height: 1;
+  font-size: clamp(2.2rem, 5vw, 4.6rem); color: var(--ink); margin: .5rem 0 0;
+  transition: color .4s ease;
+}
+.film-frame {
+  position: absolute; inset: 0; z-index: 2; background: #0d1511;
+  /* JS updates this as you scroll; this is the starting (small) frame */
+  clip-path: inset(38vh var(--gut) 6vh var(--gut) round 20px);
+  will-change: clip-path;
+}
+.film-frame { background: #0a0a0a; }
+/* the clip fills the whole frame edge to edge; framed with sky above the pad so the climb stays in view */
+.film-frame video { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+.film-frame::after { /* darken the bottom so the copy reads */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(8,14,11,.78), rgba(8,14,11,0) 45%),
+              linear-gradient(to bottom, rgba(8,14,11,.55), rgba(8,14,11,0) 35%);
+  opacity: 0; transition: opacity .5s ease;
+}
+.film-copy {
+  position: absolute; z-index: 2; left: var(--gut); bottom: 8vh; max-width: 34rem;
+  color: #f4f0e6; opacity: 0; transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s var(--ease);
+}
+.film-copy p { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.65; margin: 0 0 1rem; }
+.film-link {
+  color: #f4f0e6; font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px; transition: background-size .35s var(--ease);
+}
+.film-link:hover, .film-link:focus-visible { background-size: 100% 1px; }
+.film-controls {
+  position: absolute; z-index: 3; right: var(--gut); bottom: 8vh;
+  display: flex; align-items: center; gap: .8rem;
+  padding: .35rem .9rem .35rem .35rem; border-radius: 999px;
+  background: rgba(8,14,11,.5); backdrop-filter: blur(8px); border: 1px solid rgba(244,240,230,.25);
+  color: #f4f0e6; opacity: 0; transition: opacity .4s ease;
+}
+/* the player only shows while the cursor is over the video (or a tap / keyboard focus) */
+/* the player stays hidden until the cursor is over the player itself, and even then it's faint */
+.film.is-open .film-controls:hover,
+.film-frame.show-controls .film-controls { opacity: .55; }
+.film-controls:focus-within { opacity: 1; } /* keyboard users always see what they're on */
+.film-seek {
+  -webkit-appearance: none; appearance: none; width: clamp(120px, 16vw, 220px); height: 4px; border-radius: 4px;
+  background: linear-gradient(#f4f0e6, #f4f0e6) 0 0 / var(--p, 0%) 100% no-repeat, rgba(244,240,230,.3);
+  cursor: pointer; margin: 0;
+}
+.film-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #f4f0e6; }
+.film-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #f4f0e6; }
+.film-seek:focus-visible { outline: 2px solid #f4f0e6; outline-offset: 6px; }
+.film-time { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.film-pause {
+  position: relative;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,240,230,.4);
+  background: rgba(8,14,11,.45); color: #f4f0e6; display: grid; place-items: center; cursor: pointer;
+  backdrop-filter: blur(8px); transition: transform .2s var(--ease), background .2s;
+}
+.film-pause:hover { transform: translateY(-2px); background: rgba(8,14,11,.7); }
+.film-pause:active { transform: translateY(0) scale(.95); }
+.film-pause svg { width: 18px; height: 18px; }
+.film-pause .i-play { display: none; }
+.film.paused .film-pause .i-play { display: block; }
+.film.paused .film-pause .i-pause { display: none; }
+
+/* Opened: frame fills the screen, heading turns light, copy appears */
+.film.head-light .film-head .section-eyebrow,
+.film.head-light .film-title,
+.film.head-light .film-title em { color: #f4f0e6; }
+.film.is-open .film-frame::after { opacity: 1; }
+.film.is-open .film-copy { opacity: 1; transform: none; }
+
+@media (max-width: 640px) {
+  .film { height: 160vh; }
+  .film-head { top: calc(56px + 5vh); }
+  .film-frame { clip-path: inset(34vh var(--gut) 5vh var(--gut) round 16px); }
+  .film-copy { right: var(--gut); bottom: calc(6vh + 64px); }
+  .film-controls { left: var(--gut); right: var(--gut); bottom: 5vh; }
+  .film-seek { flex: 1; width: auto; }
+}
+
+/* ── PROJECT GRID (hover reveals the CAD / simulation) ─────────── */
+.work-grid-sec { padding: clamp(4.5rem, 10vh, 7rem) var(--gut); }
+.work-grid-sec .work-head { max-width: none; padding: 0; margin: 0 0 2.2rem; }
+.work-all {
+  text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px; transition: background-size .35s var(--ease);
+}
+.work-all:hover { letter-spacing: inherit; background-size: 100% 1px; }
+.work-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, clamp(240px, 32vh, 320px));
+}
+.work-grid .work-card {
+  position: relative; display: block; flex: none; border-radius: 18px; overflow: hidden;
+  background: var(--cream2); color: #f4f0e6; text-decoration: none;
+  transition: transform .3s var(--ease), box-shadow .3s ease;
+}
+.work-grid .wg-big { grid-row: span 2; }
+.work-grid .work-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(29,66,50,.18); }
+.work-grid .work-card:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.work-grid .work-img {
+  position: absolute; inset: 0; height: auto; aspect-ratio: auto; border-radius: 0; background: none; transform: none; box-shadow: none;
+}
+.work-grid .work-card:hover .work-img { transform: none; box-shadow: none; }
+.work-grid .work-img img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s var(--ease), clip-path .65s var(--ease);
+}
+.work-grid .wg-cad { background: #fff; clip-path: inset(0 100% 0 0); }
+.work-grid .wg-fit { object-fit: contain; background: #000; }
+.work-grid .work-card:hover .work-img img,
+.work-grid .work-card:focus-visible .work-img img { transform: scale(1.03); }
+.work-grid .work-card:hover .wg-cad,
+.work-grid .work-card:focus-visible .wg-cad { clip-path: inset(0 0 0 0); }
+.work-grid .work-card::after { /* scrim so the label reads on any image */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(10,20,15,.72), rgba(10,20,15,0) 46%);
+}
+.wg-label {
+  position: absolute; z-index: 1; left: 1.1rem; right: 1.1rem; bottom: 1rem;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.work-grid .work-name { font-size: 1.05rem; font-weight: 600; color: #f4f0e6; white-space: normal; }
+.work-grid .wg-big .work-name { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+.work-grid .work-cat { color: rgba(244,240,230,.82); }
+.work-grid .work-card:hover .work-name { color: #f4f0e6; }
+
+@media (max-width: 1023px) {
+  /* the robot tile stays tall (2 rows) so the robot isn't cropped */
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 280px; }
+  .work-grid .wg-big { grid-row: span 2; }
+}
+@media (max-width: 520px) {
+  .work-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .work-grid .work-card, .work-grid .wg-big { grid-row: auto; aspect-ratio: 1 / 1; }
+  .work-grid-sec .work-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+
+/* ── About rows: photos zoom gently inside their frames on hover ── */
+.home-about .about-row-img, .home-about .about-row-img:hover { transform: none !important; }
+.home-about .about-row-img img { transition: transform .7s var(--ease); }
+.home-about .about-row-img:hover img { transform: scale(1.03); }
+
+/* ── Reduced motion: everything rests in its final state ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .hx-w, .hx-in, .hx-photo, .hx-photo img { animation: none !important; }
+  .film { height: auto; }
+  .film-stage { position: relative; }
+  .film-frame { clip-path: none !important; }
+  .film-head .section-eyebrow, .film-title, .film-title em { color: #f4f0e6 !important; }
+  .film-frame::after { opacity: 1; }
+  .film-copy { opacity: 1; transform: none; }
+  .work-grid .work-img img, .work-grid .work-card { transition: none; }
+}
+
+/* ── Carousel: on hover the whole card (title + photo) lifts together,
+   the photo zooms inside its frame instead of growing over the title ── */
+.work-track .work-card { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.work-track .work-card:hover { transform: translateY(-8px); }
+.work-track .work-card:hover .work-img { transform: none; }
+.work-track .work-card:hover .work-img img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .work-track .work-card:hover { transform: none; } }
+
+/* ── Carousel dots: one per project; the current one stretches into a pill ── */
+.work-dots { display: flex; justify-content: center; gap: .1rem; margin-top: .4rem; }
+.work-dot {
+  width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.work-dot::before {
+  content: ''; display: block; width: 8px; height: 8px; border-radius: 999px;
+  background: rgba(42,92,69,.28); transition: width .4s cubic-bezier(.2,.8,.2,1), background .3s ease;
+}
+.work-dot:hover::before { background: rgba(42,92,69,.55); }
+.work-dot.active::before { width: 24px; background: var(--green); }
+.work-dot:focus-visible { outline: 2px solid var(--green); outline-offset: -4px; border-radius: 999px; }

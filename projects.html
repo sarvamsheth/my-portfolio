@@ -6,7 +6,7 @@
   <title>Projects — Sarvam Sheth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script>
     /* Arriving from a home project photo: show that photo in the exact spot the
        home page left it (no flash) until main.js settles it into the banner. */
@@ -51,7 +51,7 @@
 
     <div class="project-item flip">
       <div class="proj-img-wrap proj-slide-right">
-          <img src="glider.jpeg" alt="Glider">
+          <img src="glider.jpeg" alt="Glider" loading="lazy" decoding="async">
       </div>
       <div class="proj-content proj-slide-left">
         <div class="proj-num">01 · ASEN 2502</div>
@@ -70,14 +70,14 @@
 
     <div class="project-item">
       <div class="proj-img-wrap proj-slide-left">
-          <img src="rake.png" alt="windrake">
+          <img src="rake.jpeg" alt="windrake" loading="lazy" decoding="async">
       </div>
       <div class="proj-content proj-slide-right">
         <div class="proj-num">02 · Buffs Racing</div>
         <h3 class="proj-title">Pressure Sensor Array</h3>
         <p class="proj-desc">
           A 16-sensor pressure sensor that measures the pressure on the front of our car's 
-          radiator and create a pressure gradient. This allows us to verify the prosoity of 
+          radiator and creates a pressure gradient. This allows us to verify the porosity of 
           the radiator and enable accurate CFD for our new sidepod.
         </p>
         <div class="proj-tags">
@@ -90,14 +90,14 @@
 
     <div class="project-item flip">
       <div class="proj-img-wrap proj-slide-right">
-          <img src="globe.png" alt="Matlab Sim">
+          <img src="globe.png" alt="Matlab Sim" loading="lazy" decoding="async">
       </div>
       <div class="proj-content proj-slide-left">
         <div class="proj-num">03 · Undergraduate Research</div>
         <h3 class="proj-title">Gravity Anomaly Detection Satellite</h3>
         <p class="proj-desc">
           Designing next GRACE satellite mission to utilize time dilation 
-          of atomics clocks to accurately measure gravity changes around the globe 
+          of atomic clocks to accurately measure gravity changes around the globe 
           and replace current laser-ranging technology for 2032.
         </p>
         <div class="proj-tags">
@@ -110,7 +110,7 @@
 
     <div class="project-item">
       <div class="proj-img-wrap proj-slide-left">
-          <img src="robot.jpg" alt="2023 Robot">
+          <img src="robot.jpg" alt="2023 Robot" loading="lazy" decoding="async">
       </div>
       <div class="proj-content proj-slide-right">
         <div class="proj-num">04 · FRC Robotics</div>
@@ -130,13 +130,13 @@
 
     <div class="project-item flip">
       <div class="proj-img-wrap proj-slide-right">
-          <img src="planter.png" alt="Planter">
+          <img src="planter.jpeg" alt="Planter" loading="lazy" decoding="async">
       </div>
       <div class="proj-content proj-slide-left">
         <div class="proj-num">05 · GEEN 1400 Project</div>
         <h3 class="proj-title">Children's Interactive Planter</h3>
         <p class="proj-desc">
-          Desiged an interactive planter to encourage good-gardening 
+          Designed an interactive planter to encourage good-gardening 
           practices and teach children the significance of climate change 
           using fun-graphics based on soil moisture level.
         </p>
@@ -173,7 +173,7 @@
     <span class="pmod-num">01 · Featured</span>
   </div>
   <div class="pmod-hero-img">
-     <img src="glider.jpeg" alt="Glider">
+     <img data-src="glider.jpeg" alt="Glider" loading="lazy" decoding="async">
   </div>
   <div class="pmod-body">
     <h2 class="pmod-title">Foam Glider</h2>
@@ -197,13 +197,13 @@
       <div class="pmod-img-grid">
         <div>
           <div class="pmod-inline-img">
-            <img src="groupphoto.jpeg" alt="Photo">
+            <img data-src="groupphoto.jpeg" alt="Photo" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">Photo of members</p>
         </div>
         <div>
           <div class="pmod-inline-img">
-            <img src="cfd.jpg" alt="CFD">
+            <img data-src="cfd.jpg" alt="CFD" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">CFD Simulation</p>
         </div>
@@ -254,7 +254,7 @@
     <span class="pmod-num">01 · Featured</span>
   </div>
   <div class="pmod-hero-img">
-     <img src="rake.png" alt="Wing Rake">
+     <img data-src="rake.jpeg" alt="Wing Rake" loading="lazy" decoding="async">
   </div>
   <div class="pmod-body">
     <h2 class="pmod-title">Pressure Sensor Array</h2>
@@ -278,13 +278,13 @@
       <div class="pmod-img-grid">
         <div>
           <div class="pmod-inline-img">
-            <img src="cDAQ.jpeg" alt="Dashboard">
+            <img data-src="cDAQ.jpeg" alt="Dashboard" loading="lazy" decoding="async">
           </div> 
           <p class="pmod-img-cap">cDAQ Setup</p>
         </div>
         <div>
           <div class="pmod-inline-img">
-            <img src="RakeOnCar.jpeg" alt="Metrics">
+            <img data-src="RakeOnCar.jpeg" alt="Metrics" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">Rake On Car Driving</p>
         </div>
@@ -350,7 +350,7 @@
     <span class="pmod-num">02</span>
   </div>
   <div class="pmod-hero-img">
-    <img src="multiorbit.png" alt="Config System">
+    <img data-src="multiorbit.png" alt="Config System" loading="lazy" decoding="async">
   </div>
   <div class="pmod-body">
     <h2 class="pmod-title">Gravity Anomaly Detection Satellite</h2>
@@ -367,7 +367,7 @@
         <p>Using previously obtained GRACE Satellite data, I'm developing a new design of gravity anomaly detection to predict and monitor climate change impacts.
           The design utilizes a single satellite with an atomic clock to precisely measure gravity changes based on time relativistic data, working off Einstein's theory of relativity.
           Current GRACE satellite missions consists of two satellites measuring distance changes due to gravity using laser-ranging and microwave-ranging technology, 
-          which is slightly outdated and satellites take time to accelerate, delaying the gravity measurement. Time change is nearly instantaenous and is far mroe accurate, allowing for high-degree data.
+          which is slightly outdated and satellites take time to accelerate, delaying the gravity measurement. Time change is nearly instantaneous and is far more accurate, allowing for high-degree data.
         </p>
         <p>
           I am currently working on a MATLAB script to recreate GRACE satellite orbits to visualize how the frequency of atomic 
@@ -379,30 +379,30 @@
     <div class="pmod-section">
       <div class="pmod-section-title">Technical Detail</div>
       <div class="pmod-text">
-        <p>Current GRACE satellite utilize distance montoring between two satellites to measure gravity changes across the globe.
+        <p>Current GRACE satellite utilize distance monitoring between two satellites to measure gravity changes across the globe.
           By using laser-ranging technology, the satellites can measure changes in distances down to a micrometer. However, the delay
-          the satellites to move from each other and the cost manfuacturing two satellites begs the question if there is an alternative.
+          the satellites to move from each other and the cost manufacturing two satellites begs the question if there is an alternative.
 
           I am currently working on a new design to implement a singular satellite GRACE missions using time dilation to measure gravity changes.
-          By using atomic clocks, gravity changes can be measured instantaneously, reducing operational cost and manfuacturing and launch cost.
-          This would also give far more details models of the Earth's gravitational field with the same overall goal of monnitoring and predicting
+          By using atomic clocks, gravity changes can be measured instantaneously, reducing operational cost and manufacturing and launch cost.
+          This would also give far more details models of the Earth's gravitational field with the same overall goal of monitoring and predicting
           climate change effects such as ice sheet mass shifts and sea level rise.
 
-          Currently I am developing MATLAB simulatiosn to accurately showcase how atomic clock frequency would change based on 
+          Currently I am developing MATLAB simulations to accurately showcase how atomic clock frequency would change based on 
           previously collected GRACE satellite data. By doing this, I can get a more clear idea how effective the method is and how timing
           errors are affected using thiss method. Additionally, it provides visuals for those learning about such missions, as well as having
-          a comparison to current models. This project is a continous project that I hope to finish before I complete my undergrad.
+          a comparison to current models. This project is a continuous project that I hope to finish before I complete my undergrad.
         </p>
       </div>
     </div>
     <div class="pmod-section">
       <div class="pmod-section-title">Key Features</div>
       <ul class="pmod-bullets">
-        <li>Variable orbital element implentation, displaying orbital path with colormap to display frequency change across
+        <li>Variable orbital element implementation, displaying orbital path with colormap to display frequency change across
           any orbit.
         </li>
         <li>Specifies locations of increase frequency change of atomic clocks based on any GRACE data model.</li>
-        <li>Fully tunable for any dataset, color map, or choose between gravtational map or frequency map.</li>
+        <li>Fully tunable for any dataset, color map, or choose between gravitational map or frequency map.</li>
       </ul>
     </div>
   </div>
@@ -418,7 +418,7 @@
     <span class="pmod-num">03</span>
   </div>
   <div class="pmod-hero-img">
-   <img src="robot.jpg" alt="OTA Firmware">
+   <img data-src="robot.jpg" alt="OTA Firmware" loading="lazy" decoding="async">
   </div>
   <div class="pmod-body">
     <h2 class="pmod-title">2023 FRC Robot</h2>
@@ -433,13 +433,13 @@
     <div class="pmod-section">
       <div class="pmod-section-title">Overview</div>
       <div class="pmod-text">
-        <p>The 2023 FRC Game, "Charged Up", consisted of placing cones and inflatable cubes onto poles and shelves respectivally, earning points
+        <p>The 2023 FRC Game, "Charged Up", consisted of placing cones and inflatable cubes onto poles and shelves respectively, earning points
           by creating rows of pieces alongside two other teams to make up an alliance, competing against another alliance with the same exact goal.
           At the end, the teams have to balance on a platform to earn a large sum of points. </p>
 
         <p>As Design Captain, I oversaw all design aspects of the robot, from initial brainstorming to final drawings and manufacturing. 
-          I focussed on majority of the telescoping arm, which I designed from scratch to fit our two main goals: strength and rapid-extension.
-          Strength allows us to make quick movements without worring about fatigue, and rapid-extension in order to score points faster than other 
+          I focused on majority of the telescoping arm, which I designed from scratch to fit our two main goals: strength and rapid-extension.
+          Strength allows us to make quick movements without worrying about fatigue, and rapid-extension in order to score points faster than other 
           teams, a huge selling point if being picked by other teams for an alliance. 
         </p>
 
@@ -448,7 +448,7 @@
     <div class="pmod-section">
       <div class="pmod-section-title">Design Considerations</div>
       <ul class="pmod-bullets">
-        <li>Used a leadscrew to achiece full extension under a second, much faster compared to traditional elevator designs.</li>
+        <li>Used a leadscrew to achieve full extension under a second, much faster compared to traditional elevator designs.</li>
         <li>Single end-effector with two intakes: one for the cones and one for cubes, simplifying design.</li>
         <li>First iteration fo swerve drive from our previous tank-drive designs to allow fast offense capabilities.</li>
         <li>3D printed more parts compared to previous years to lighten robot weight and produce parts more rapidly.</li>
@@ -459,13 +459,13 @@
       <div class="pmod-img-grid">
         <div>
           <div class="pmod-inline-img">
-            <img src="ArmDrawing.png" alt="Dev board">
+            <img data-src="ArmDrawing.png" alt="Dev board" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">Telescoping Arm Drawing</p>
         </div>
         <div>
           <div class="pmod-inline-img">
-            <img src="IntakePrototype.jpeg" alt="Test rig">
+            <img data-src="IntakePrototype.jpeg" alt="Test rig" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">Prototyping Intake</p>
         </div>
@@ -484,7 +484,7 @@
     <span class="pmod-num">04</span>
   </div>
   <div class="pmod-hero-img">
-    <img src="planter.png" alt="ML Inference">
+    <img data-src="planter.jpeg" alt="ML Inference" loading="lazy" decoding="async">
   </div>
   <div class="pmod-body">
     <h2 class="pmod-title">Children's Educational Planter</h2>
@@ -508,13 +508,13 @@
       <div class="pmod-img-grid">
         <div>
           <div class="pmod-inline-img">
-            <img src="PlanterShield.jpeg" alt="Shield">
+            <img data-src="PlanterShield.jpeg" alt="Shield" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">Organized Arduino Shield</p>
         </div>
         <div>
           <div class="pmod-inline-img">
-            <img src="PlanterScreen.jpeg" alt="Screen">
+            <img data-src="PlanterScreen.jpeg" alt="Screen" loading="lazy" decoding="async">
           </div>
           <p class="pmod-img-cap">Graphics on Screen</p>
         </div>
@@ -532,6 +532,6 @@
   </div>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
